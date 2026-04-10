@@ -1,0 +1,24 @@
+[Unit]
+Description=System Monitor Sensor Collector
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=chuck
+WorkingDirectory=/home/chuck
+EnvironmentFile=/home/chuck/.config/sysmon-env
+ExecStart=/usr/bin/python3 /home/chuck/system_monitor_collector.py --interval 2
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sysmon-collector
+
+# Resource limits — collector should be lightweight
+Nice=10
+CPUQuota=25%
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
